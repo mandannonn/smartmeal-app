@@ -1,9 +1,9 @@
 {
- "code": 210,
- "name": "2.1.0",
- "newsAr": "المقادير بالمعلقة والحبة، وأنيميشن طبخ جديد لكل وصفة.",
- "newsEn": "Ingredients in spoons and pieces, and new cooking animation for every recipe.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/dac01436c2a0758d6e90004dfce4db995f4f3963/SmartMeal.apk",
- "size": 8043786,
- "sha256": "b0813b296cefc5fc813c96b40d8eb9b368bced9362f0e9cf89596f617076f483"
+ "code": 211,
+ "name": "2.1.1",
+ "newsAr": "كمية المي بالكاسة لكل طبخة، وبتتغيّر مع عدد الأشخاص.",
+ "newsEn": "Water in cups for every dish, scaled to the number of people.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/1749c7396a803c4b954eef54f7fc1cd4529a29aa/SmartMeal.apk",
+ "size": 8043782,
+ "sha256": "cdc1ad35df85c7ff7837253360b5b0508538b1237f03416de7fbc5b8c8cd02af"
 }
