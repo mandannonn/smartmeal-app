@@ -1,9 +1,9 @@
 {
- "code": 220,
- "name": "2.2.0",
- "newsAr": "كل المواد صار شكلها حقيقي، والمتجر صار أرتب.",
- "newsEn": "Every product now looks real, and the store is tidier.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/56dfaf35592631227b18be9ee2941187dc3de8c6/SmartMeal.apk",
+ "code": 230,
+ "name": "2.3.0",
+ "newsAr": "السلة صارت أوضح: كم حبة أو علبة تشتري، وشو بضل عندك بعد الطبخ.",
+ "newsEn": "A clearer basket: what to pick up, and what is left after cooking.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/f58065ebb6f46fd34907cc886d60d94b10e8754b/SmartMeal.apk",
  "size": 9343692,
- "sha256": "7df09ffb5135f2e70fa07daed744b588d04353687dc2a4086f53d23cbdc8f906"
+ "sha256": "2cf7549b78694aba3fd71babae08940e894f14d18de968ffc82d6ab2d3d77092"
 }
