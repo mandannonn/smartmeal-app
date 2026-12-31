@@ -4,7 +4,7 @@
 
 ## نزّل التطبيق
 
-**[⬇️ نزّل SmartMeal.apk](https://github.com/mandannonn/smartmeal-app/releases/latest/download/SmartMeal.apk)**
+**[⬇️ نزّل SmartMeal.apk](https://github.com/mandannonn/smartmeal-app/raw/main/SmartMeal.apk)**
 
 1. افتح الرابط من تلفون أندرويد (إصدار 8 أو أحدث).
 2. افتح الملف بعد ما ينزل. أول مرة، أندرويد رح يطلب منك تسمح للمتصفح بتثبيت التطبيقات.
