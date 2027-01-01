@@ -1,9 +1,9 @@
 {
- "code": 330,
- "name": "3.3.0",
- "newsAr": "صفحة الوصفات بتفتح كل يوم على طبخات غير، واختصارات الأيقونة انفحصت. والموقع صار يرتّب فطور وغدا وعشا ويراعي الحساسية.",
- "newsEn": "The recipe page opens on different dishes every day, and the icon shortcuts are tested. The website now plans breakfast, lunch and dinner and respects allergies.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/5a3e0999fbef69f86263f86f3f45dd172745f5f6/SmartMeal.apk",
- "size": 13120474,
- "sha256": "d24674aebf81f21689bddfc1aece8aebe2c74295342bfcfe6b41c30e3a9014d7"
+ "code": 340,
+ "name": "3.4.0",
+ "newsAr": "عندك عزومة؟ كبّر وجبة وحدة لـ15 أو 30 شخص من صفحة الخطة، والسلة والمقادير بتتعدّل لحالها وباقي الأسبوع بضل زي ما هو.",
+ "newsEn": "Having guests? Make one meal for up to 30 people on the plan page. The basket and amounts follow, and the rest of the week stays the same.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/e80b4db193115c7f457ee770b7638ec6b5fdee06/SmartMeal.apk",
+ "size": 13137462,
+ "sha256": "4f53ac666768ee45c3da510ee539a302cb530c8b7738730fa3b04eee0fc53099"
 }
