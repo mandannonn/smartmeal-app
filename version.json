@@ -1,9 +1,9 @@
 {
- "code": 320,
- "name": "3.2.0",
- "newsAr": "طبخة اليوم على شاشة تلفونك: من الإعدادات اكبس «حط طبخة اليوم على الشاشة». واكبس مطوّل على أيقونة التطبيق لتفتح المشتريات أو المتجر بسرعة. ومعها 11 طبخة جديدة واختيار الحساسية من النسخة 3.1.",
- "newsEn": "Today's dish on your home screen: add it from Settings. Press and hold the app's icon for quick ways to the shopping list and store. Also includes the 11 new dishes and allergy choices from 3.1.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/dd60685d90eda1e3711daf46627fd75e0426913f/SmartMeal.apk",
+ "code": 330,
+ "name": "3.3.0",
+ "newsAr": "صفحة الوصفات بتفتح كل يوم على طبخات غير، واختصارات الأيقونة انفحصت. والموقع صار يرتّب فطور وغدا وعشا ويراعي الحساسية.",
+ "newsEn": "The recipe page opens on different dishes every day, and the icon shortcuts are tested. The website now plans breakfast, lunch and dinner and respects allergies.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/5a3e0999fbef69f86263f86f3f45dd172745f5f6/SmartMeal.apk",
  "size": 13120474,
- "sha256": "b991387c564987a893d539a4823bdd2bc779fed4b4fb4c5a4d033e69259b70df"
+ "sha256": "d24674aebf81f21689bddfc1aece8aebe2c74295342bfcfe6b41c30e3a9014d7"
 }
