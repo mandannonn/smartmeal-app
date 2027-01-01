@@ -100,6 +100,7 @@ dialog::backdrop{background:#041f24c9}
 .about h2{font-size:clamp(27px,3.4vw,38px);padding-inline-end:56px}
 .about h3{font-size:20px;margin-bottom:8px}
 .shut{position:absolute;top:16px;inset-inline-end:16px;width:50px;height:50px;border-radius:15px;background:#fff;color:var(--ink);display:grid;place-items:center;z-index:3}.shut svg{width:22px}
+.send{justify-self:start;min-height:46px;display:flex;align-items:center;padding:8px 18px;border-radius:14px;background:#DCEBEA;color:var(--petrol);font-weight:600;text-decoration:none}
 .values{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:20px;text-align:center;padding:14px 4px}
 .values b{display:block;font:700 21px/1.4 Alexandria,sans-serif}.values span{color:var(--muted);font-size:15px}
 .needs li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}

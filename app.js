@@ -65,7 +65,7 @@ function pool() {
 }
 /** How good a week is: within budget first, then what was asked for, then variety from day to day. */
 function worth(ids) {
-  const cost = total(ids, ask.people); let v = -Math.max(0, cost - ask.budget * 1000) * 0.02; const seen = {};
+  const cost = total(ids, ask.people); let v = -Math.max(0, cost - ask.budget * 1000) * 0.02; const seen = {}; v -= cost / 1000 * 0.12;
   ids.forEach((id, i) => {
     const r = dish[id], b = i && dish[ids[i - 1]];
     if (ask.goal !== 'ANY') v += r.score[ask.goal] * 1.6;
@@ -185,6 +185,7 @@ function show(id, step = 0) {
     el('div', { className: 'dish' },
       el('div', { className: 'film' }, film, bars, said, el('div', { className: 'keys' }, arrow(rtl ? ICON.right : ICON.left, ['الخطوة اللي قبل', 'Previous step'][en], -1), toggle, arrow(rtl ? ICON.left : ICON.right, ['الخطوة الجاي', 'Next step'][en], 1))),
       el('div', { className: 'about' }, el('div', {}, el('h2', { id: 'dishName', tabIndex: -1, autofocus: true, textContent: r.name[en] }), el('p', { textContent: r.blurb[en] + (en ? `. ${r.minutes} min` : `. ${r.time}`) + (r.soak ? ['، وبدها نقع من الليل', ', plus soaking overnight'][en] : '') })),
+        el('a', { className: 'send', target: '_blank', rel: 'noopener', textContent: ['ابعت الوصفة واتساب', 'Send this recipe on WhatsApp'][en], href: 'https://wa.me/?text=' + encodeURIComponent(r.name[en] + '\n' + location.origin + location.pathname + '#dish-' + id) }),
         el('div', { className: 'values' }, ...[['سعرة', 'kcal'], ['بروتين', 'protein'], ['كارب', 'carbs'], ['دهون', 'fat']].map((w, i) => el('div', {}, el('b', { textContent: r.food[i] + (i ? [' غ', ' g'][en] : '') }), el('span', { textContent: w[en] })))),
         el('div', {}, el('div', { className: 'for' }, el('h3', { textContent: ['المقادير لـ', 'Ingredients for'][en] }), el('div', { className: 'count' }, step1('−', -1, ['أقل', 'Fewer'][en]), who, step1('+', 1, ['أكثر', 'More'][en]))), needs),
         el('div', {}, el('h3', { textContent: ['الطريقة', 'Method'][en] }), el('ol', { className: 'how' }, ...r.steps.map(s => el('li', {}, el('span', { textContent: s.text[en] }))))))));
@@ -206,6 +207,8 @@ $('make').onclick = () => build(true);
 $('find').oninput = book;
 $('phones').append(...shots.map(s => el('img', { src: s, alt: '', loading: 'lazy' })));
 speak();
+window.onhashchange = () => { const id = location.hash.slice(6); if (location.hash.startsWith('#dish-') && dish[id] && !$('dish').open) show(id); };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (location.hash.startsWith('#dish-') && dish[location.hash.slice(6)]) show(location.hash.slice(6));
-fetch('version.json').then(r => r.json()).then(v => { $('version').textContent = (en ? `Version ${v.name}, ${(v.size / 1e6).toFixed(1)} MB. Android 8 or newer.` : `النسخة ${v.name}، حجمها ${(v.size / 1e6).toFixed(1)} ميغا. أندرويد 8 أو أحدث.`); }).catch(() => {});
+fetch('https://raw.githubusercontent.com/mandannonn/smartmeal-app/main/version.json').then(r => r.json()).then(v => { $('version').textContent = (en ? `Version ${v.name}, ${(v.size / 1e6).toFixed(1)} MB. Android 8 or newer.` : `النسخة ${v.name}، حجمها ${(v.size / 1e6).toFixed(1)} ميغا. أندرويد 8 أو أحدث.`); }).catch(() => {});
 if (typeof module !== 'undefined') module.exports = { total };
