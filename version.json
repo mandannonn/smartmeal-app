@@ -1,9 +1,9 @@
 {
- "code": 340,
- "name": "3.4.0",
- "newsAr": "عندك عزومة؟ كبّر وجبة وحدة لـ15 أو 30 شخص من صفحة الخطة، والسلة والمقادير بتتعدّل لحالها وباقي الأسبوع بضل زي ما هو.",
- "newsEn": "Having guests? Make one meal for up to 30 people on the plan page. The basket and amounts follow, and the rest of the week stays the same.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/e80b4db193115c7f457ee770b7638ec6b5fdee06/SmartMeal.apk",
- "size": 13137462,
- "sha256": "4f53ac666768ee45c3da510ee539a302cb530c8b7738730fa3b04eee0fc53099"
+ "code": 350,
+ "name": "3.5.0",
+ "newsAr": "5 طبخات جديدة: بيتزا بدون خميرة، معكرونة بالبشاميل، فلافل، كوسا محشي، وكباب بالمقلاية. كل وحدة بخطواتها المتحركة.",
+ "newsEn": "5 new dishes: no-yeast pizza, pasta with bechamel, falafel, stuffed zucchini and pan-grilled kebab, each with moving steps.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/43f0c54fcea2859baa6e0cfd62cbe812719e48d0/SmartMeal.apk",
+ "size": 13458129,
+ "sha256": "6e84e9e655f40c912170a24a4921d630a70271cad237d107dc3fe2eda32ae4af"
 }
