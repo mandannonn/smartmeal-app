@@ -1,5 +1,5 @@
 'use strict';
-const { goods, recipes, films, shots } = window.DATA;
+const { goods, recipes, without, films, shots } = window.DATA;
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); for (const k in props) if (k.includes('-')) e.setAttribute(k, props[k]); e.append(...kids.filter(k => k != null)); return e; };
 const svg = d => { const s = el('span'); s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`; return s.firstChild; };
@@ -8,8 +8,10 @@ const good = Object.fromEntries(goods.map(g => [g.id, g])), dish = Object.fromEn
 
 const SAY = {
   skip: ['روح للخطة', 'Skip to the plan'], name: ['شو نطبخ؟', 'SmartMeal'], navRecipes: ['الوصفات', 'Recipes'], navApp: ['التطبيق', 'The app'],
+  slots: ['أي وجبات؟', 'Which meals?'], leave: ['حساسية أو شي ما بتاكلوه؟', 'Allergies, or things you never eat?'], leaveNote: ['منشيل الطبخات اللي فيها هالمكوّن. إذا الحساسية قوية، اقرا دايماً مكونات العبوة نفسها.', 'Dishes with this ingredient are left out. With a serious allergy, always read the label on the pack itself.'],
   pace: ['كم عندك وقت تطبخ؟', 'How long do you have to cook?'], goal: ['شو بدك بالأكل؟', 'What should the food be?'], make: ['رتّبلي الأكل', 'Plan my meals'],
   weekTitle: ['سفرة الأسبوع', 'This week\'s table'], bookTitle: ['كل الوصفات', 'Every recipe'], bookText: ['افتح أي طبخة وشوف خطواتها بتتحرك قدامك، مع المقادير على عدد الأشخاص.', 'Open a dish to watch each step move, with amounts for your number of people.'],
+  few: ['ما في طبخات كفاية مع هالاختيارات. شيل وحدة منها أو قلّل الأيام.', 'Too few dishes fit these choices. Remove one, or plan fewer days.'],
   none: ['ما لقينا طبخة بهالاسم. جرّب مكوّن ثاني.', 'No dish by that name. Try another ingredient.'],
   appTitle: ['خذها معك على السوبرماركت', 'Take it to the shop with you'],
   appText: ['تطبيق أندرويد بيحفظ خطتك، بيشطب المشتريات وإنت بتتسوق، وبيمشي معك بالطبخ خطوة خطوة مع مؤقت وصوت.', 'The Android app keeps your plan, ticks off the shopping as you go, and cooks along with timers and a voice.'],
@@ -19,11 +21,13 @@ const SAY = {
 };
 const PACE = { ANY: ['على مهلي', 'Any'], MEDIUM: ['لحد ساعة', 'Up to an hour'], FAST: ['لحد 35 دقيقة', 'Up to 35 minutes'] };
 const GOAL = { ANY: ['عادي', 'Anything'], PROTEIN: ['بروتين عالي', 'High protein'], CARBS: ['كارب عالي', 'High carb'], RICH: ['دسم ومشبع', 'Rich and filling'], LIGHT: ['خفيف', 'Light'] };
+const SLOT = { BREAKFAST: ['فطور', 'breakfast'], LUNCH: ['غدا', 'lunch'], DINNER: ['عشا', 'dinner'] };
 const AISLES = ['VEG', 'MEAT', 'DAIRY', 'BAKERY', 'FROZEN', 'PANTRY', 'SPICE', 'NUTS'];
 
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('sm-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('sm-' + k, JSON.stringify(v)); } catch { /* private browsing: the page still works, it just forgets */ } } };
 let en = store.get('en', false) ? 1 : 0;
-let ask = { budget: 20, people: 4, days: 7, pace: 'ANY', goal: 'ANY', ...store.get('ask', {}) };
+let ask = { budget: 20, people: 4, days: 7, pace: 'ANY', goal: 'ANY', slots: ['LUNCH'], leave: [], ...store.get('ask', {}) };
+ask.slots = Object.keys(SLOT).filter(k => ask.slots.includes(k)); if (!ask.slots.length) ask.slots = ['LUNCH'];
 let week = store.get('week', []).filter(id => dish[id]), ticked = new Set(store.get('ticked', [])), filter = 'ALL';
 const t = k => SAY[k][en];
 const money = f => { const v = (f / 1000).toFixed(3).replace(/0$/, ''); return v.replace(/\.00$/, ''); };
@@ -59,32 +63,48 @@ function toBuy({ g, packs }) {
 
 /* ---- Picking the week ---- */
 const inTime = r => ask.pace === 'ANY' || (r.minutes <= (ask.pace === 'FAST' ? 35 : 60) && !(ask.pace === 'FAST' && r.soak));
-function pool() {
-  const from = recipes.filter(r => r.slot === 'LUNCH' || (ask.pace !== 'ANY' && r.slot === 'DINNER')), now = from.filter(inTime), want = ask.days + 2;
+const banned = () => new Set(without.filter(w => ask.leave.includes(w.id)).flatMap(w => w.goods));
+const seats = () => ask.days * ask.slots.length, slotOf = i => ask.slots[i % ask.slots.length], dayOf = i => Math.floor(i / ask.slots.length);
+/** Dishes a meal may choose from. Lunch and dinner share when time is short or their own dishes run out; when too few fit the time, the shortest others fill up. */
+function pool(slot) {
+  const no = banned(), ok = recipes.filter(r => !Object.keys(r.needs).some(g => no.has(g))), own = ok.filter(r => r.slot === slot);
+  const from = slot === 'BREAKFAST' || (ask.pace === 'ANY' && own.length >= ask.days) ? own : ok.filter(r => r.slot !== 'BREAKFAST');
+  const now = from.filter(inTime), want = ask.days * (slot === 'BREAKFAST' ? 1 : ask.slots.filter(s => s !== 'BREAKFAST').length) + 2;
   return now.length >= want ? now : now.concat(from.filter(r => !inTime(r)).sort((a, b) => a.minutes + a.soak * 600 - b.minutes - b.soak * 600).slice(0, want - now.length));
 }
-/** How good a week is: within budget first, then what was asked for, then variety from day to day. */
+/** How good a plan is: within budget first, then what was asked for, then variety through the day and the week. */
 function worth(ids) {
-  const cost = total(ids, ask.people); let v = -Math.max(0, cost - ask.budget * 1000) * 0.02; const seen = {}; v -= cost / 1000 * 0.12;
+  const cost = total(ids, ask.people); let v = -Math.max(0, cost - ask.budget * 1000) * 0.02; const seen = {}, n = ask.slots.length; v -= cost / 1000 * 0.12;
   ids.forEach((id, i) => {
-    const r = dish[id], b = i && dish[ids[i - 1]];
+    const r = dish[id], b = i >= n && dish[ids[i - n]], kind = slotOf(i) + r.family;
     if (ask.goal !== 'ANY') v += r.score[ask.goal] * 1.6;
-    if (b && b.family === r.family) v -= 5; if (b && b.protein === r.protein) v -= 1.6;
-    seen[r.family] = (seen[r.family] || 0) + 1; if (seen[r.family] > 1) v -= 2.5;
+    if (r.slot !== slotOf(i)) v -= 0.6;
+    if (b && b.family === r.family) v -= 5; if (b && b.protein === r.protein && slotOf(i) !== 'BREAKFAST') v -= 1.6;
+    for (let j = i - i % n; j < i; j++) if (dish[ids[j]].family === r.family) v -= 12;
+    seen[kind] = (seen[kind] || 0) + 1; if (seen[kind] > 1) v -= 2.5;
   });
   return v;
 }
+/** Null when what was left out leaves too few different dishes. */
 function plan(avoid = []) {
-  const all = pool(); let best = null, top = -Infinity;
+  const pools = Object.fromEntries(ask.slots.map(s => [s, pool(s).map(r => r.id)])), n = seats(); let best = null, top = -Infinity;
+  const main = new Set(ask.slots.filter(s => s !== 'BREAKFAST').flatMap(s => pools[s])), mains = ask.slots.filter(s => s !== 'BREAKFAST').length * ask.days;
+  if (ask.slots.some(s => pools[s].length < ask.days) || main.size < mains) return null;
   for (let round = 0; round < 5; round++) {
-    const order = all.map(r => [Math.random() + (avoid.includes(r.id) ? 0.6 : 0), r.id]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-    let now = order.slice(0, ask.days), score = worth(now);
-    for (let k = 0; k < 260; k++) {
-      const next = now.slice(), at = Math.random() * next.length | 0, other = all[Math.random() * all.length | 0].id, j = next.indexOf(other);
-      if (j >= 0) { next[j] = next[at]; } next[at] = other;
-      const s = worth(next); if (s > score) { now = next; score = s; }
+    const now = Array(n), used = new Set(); let stuck = false;
+    for (const i of [...Array(n).keys()].sort((a, b) => pools[slotOf(a)].length - pools[slotOf(b)].length)) {
+      const free = pools[slotOf(i)].filter(id => !used.has(id)).map(id => [Math.random() + (avoid.includes(id) ? 0.6 : 0), id]).sort((a, b) => a[0] - b[0]); if (!free.length) { stuck = true; break; }
+      now[i] = free[0][1]; used.add(now[i]);
     }
-    if (score > top) { best = now; top = score; }
+    if (stuck) continue;
+    let week = now, score = worth(now);
+    for (let k = 0; k < 200 + 60 * n; k++) {
+      const next = week.slice(), at = Math.random() * n | 0, from = pools[slotOf(at)], other = from[Math.random() * from.length | 0], j = next.indexOf(other);
+      if (j === at || (j >= 0 && !pools[slotOf(j)].includes(next[at]))) continue;
+      if (j >= 0) next[j] = next[at]; next[at] = other;
+      const s = worth(next); if (s > score) { week = next; score = s; }
+    }
+    if (score > top) { best = week; top = score; }
   }
   return best;
 }
@@ -101,21 +121,29 @@ function sentence() {
   };
   const tie = (...x) => el('span', { className: 'tie' }, ...x);
   const B = blank('budget', ['الميزانية بالدينار', 'Budget in dinars'][en], 3, 200), P = blank('people', ['عدد الأشخاص', 'People'][en], 1, 10), D = blank('days', ['عدد الأيام', 'Days'][en], 1, 7);
-  $('sentence').replaceChildren(...(en ? ['I have ', B, ' dinars to cook lunch for ', P, ' people, for ', D, ' days.'] : ['معي ', B, ' دينار، وبدي أطبخ غدا ', tie('لـ', P), ' أشخاص ', tie('لمدة ', D), ' أيام.']));
+  const names = ask.slots.map(k => SLOT[k][en]), meals = en ? names.join(names.length > 2 ? ', ' : ' and ') : names.join(' و');
+  $('sentence').replaceChildren(...(en ? ['I have ', B, ' dinars to cook ' + meals + ' for ', P, ' people, for ', D, ' days.'] : ['معي ', B, ' دينار، وبدي أطبخ ' + meals + ' ', tie('لـ', P), ' أشخاص ', tie('لمدة ', D), ' أيام.']));
 }
 function picks(box, list, key) {
   const legend = box.querySelector('legend');
   box.replaceChildren(legend, ...Object.entries(list).map(([k, w]) => el('button', { type: 'button', className: 'pick', textContent: w[en], 'aria-pressed': String(ask[key] === k), onclick: () => { ask[key] = k; store.set('ask', ask); picks(box, list, key); build(); } })));
 }
+/** Chips of which any number can be on. At least `least` stay on. */
+function many(box, list, key, least, done) {
+  const legend = box.querySelector('legend');
+  box.replaceChildren(legend, ...list.map(([k, w]) => el('button', { type: 'button', className: 'pick', textContent: w[en], 'aria-pressed': String(ask[key].includes(k)), onclick: () => {
+    const now = ask[key].includes(k) ? ask[key].filter(x => x !== k) : list.map(x => x[0]).filter(x => x === k || ask[key].includes(x)); if (now.length < least) return;
+    ask[key] = now; store.set('ask', ask); many(box, list, key, least, done); done(); } })));
+}
 /** Numbers changed: keep the dishes that still fit and only work the bill out again. */
-function changed() { if (week.length !== ask.days) build(); else draw(); }
+function changed() { if (week.length !== seats()) build(); else draw(); }
 function build(scroll) {
-  const old = week; week = plan(old); ticked.clear(); keep(); draw(new Set(week.filter((id, i) => old[i] !== id)));
+  const old = week, made = plan(old); $('few').hidden = !!made; if (!made) return; week = made; ticked.clear(); keep(); draw(new Set(week.filter((id, i) => old[i] !== id)));
   if (scroll) $('week').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function keep() { store.set('week', week); store.set('ticked', [...ticked]); }
 function another(i) {
-  const at = week[i], base = week.slice(); const ok = pool().filter(r => !week.includes(r.id)).map(r => { base[i] = r.id; return [worth(base) + Math.random() * 3, r.id]; }).sort((a, b) => b[0] - a[0]);
+  const at = week[i], base = week.slice(); const ok = pool(slotOf(i)).filter(r => !week.includes(r.id)).map(r => { base[i] = r.id; return [worth(base) + Math.random() * 3, r.id]; }).sort((a, b) => b[0] - a[0]);
   if (!ok.length) return; week[i] = ok[0][1]; seenSwap.add(at); ticked.clear(); keep(); draw(new Set([week[i]]));
 }
 const seenSwap = new Set();
@@ -124,13 +152,15 @@ const meta = r => en ? `${r.minutes} min, ${r.food[1]} g protein` : `${r.time}،
 function draw(fresh = new Set()) {
   const today = new Date(), sum = total(week, ask.people), left = ask.budget * 1000 - sum;
   $('weekNote').textContent = ['ما في طبخة بتتكرر. اللي ما بدك ياها بدّلها، والفاتورة بتتعدّل لحالها.', 'No dish repeats. Swap any you do not fancy and the bill follows.'][en];
-  $('days').replaceChildren(...week.map((id, i) => {
-    const r = dish[id], d = new Date(today); d.setDate(d.getDate() + i);
-    return el('li', { className: 'meal' + (fresh.has(id) ? ' new' : '') },
+  const n = ask.slots.length; $('days').className = n > 1 ? 'by' + n : '';
+  $('days').replaceChildren(...week.flatMap((id, i) => {
+    const r = dish[id], d = new Date(today); d.setDate(d.getDate() + dayOf(i)); const k = dayOf(i), when = k === 0 ? ['اليوم', 'Today'][en] : k === 1 ? ['بكرا', 'Tomorrow'][en] : d.toLocaleDateString(en ? 'en' : 'ar', { weekday: 'long' });
+    const head = n > 1 && i % n === 0 ? [el('li', { className: 'date' }, el('h3', { textContent: when }))] : [];
+    return [...head, el('li', { className: 'meal' + (fresh.has(id) ? ' new' : '') },
       el('button', { type: 'button', className: 'see', 'aria-label': (en ? 'Open ' : 'افتح ') + r.name[en], onclick: () => show(id) }, pic(r)),
       el('button', { type: 'button', className: 'swap', 'aria-label': (en ? 'Swap ' : 'بدّل ') + r.name[en], title: en ? 'Swap' : 'بدّلها', onclick: () => another(i) }, svg(ICON.swap)),
-      el('span', { className: 'day', textContent: i === 0 ? ['اليوم', 'Today'][en] : i === 1 ? ['بكرا', 'Tomorrow'][en] : d.toLocaleDateString(en ? 'en' : 'ar', { weekday: 'long' }) }),
-      el('h3', { textContent: r.name[en] }), el('span', { className: 'meta', textContent: meta(r) }));
+      el('span', { className: 'day', textContent: n > 1 ? SLOT[slotOf(i)][en] : when }),
+      el(n > 1 ? 'h4' : 'h3', { textContent: r.name[en] }), el('span', { className: 'meta', textContent: meta(r) }))];
   }));
   bill(sum, left);
 }
@@ -156,6 +186,8 @@ function book() {
   const q = plain($('find').value.trim());
   const shown = recipes.filter(r => (!q || [...r.name, ...Object.keys(r.needs).flatMap(g => good[g].name)].some(n => plain(n).includes(q))) &&
     (filter === 'ALL' || (filter === 'FAST' ? r.minutes <= 35 && !r.soak : filter === 'VEG' ? r.protein === 'VEG' : r.slot === filter || r.tags.includes(filter))));
+  // With nothing asked for, every day starts with other dishes.
+  if (!q && filter === 'ALL') { const day = new Date().toDateString(), mix = id => { let h = 7; for (const c of id + day) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return Math.imul(h ^ h >>> 15, 0x45d9f3b) >>> 0; }; shown.sort((a, b) => mix(a.id) - mix(b.id)); }
   $('filters').replaceChildren(...Object.entries(FILTER).map(([k, w]) => el('button', { type: 'button', className: 'pick', textContent: w[en], 'aria-pressed': String(filter === k), onclick: () => { filter = k; book(); } })));
   $('dishes').replaceChildren(...shown.map(r => el('li', {}, el('button', { type: 'button', onclick: () => show(r.id) }, el('span', { className: 'pic' }, pic(r)), el('h3', { textContent: r.name[en] }), el('span', { className: 'meta', textContent: meta(r) })))));
   $('none').hidden = shown.length > 0;
@@ -200,7 +232,8 @@ function speak() {
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
   $('lang').textContent = en ? 'عربي' : 'English'; $('lang').lang = en ? 'ar' : 'en';
   $('find').placeholder = ['دوّر على طبخة أو مكوّن: عدس، دجاج...', 'Search a dish or ingredient: lentils, chicken...'][en]; $('find').setAttribute('aria-label', $('find').placeholder);
-  sentence(); picks($('pace'), PACE, 'pace'); picks($('goal'), GOAL, 'goal'); if (week.length !== ask.days) { week = plan(); keep(); } draw(); book();
+  sentence(); many($('slots'), Object.entries(SLOT).map(([k, w]) => [k, [w[0], w[1][0].toUpperCase() + w[1].slice(1)]]), 'slots', 1, () => { sentence(); build(); }); many($('leave'), without.map(w => [w.id, w.title]), 'leave', 0, () => { $('leaveNote').hidden = !ask.leave.length; build(); }); $('leaveNote').hidden = !ask.leave.length;
+  picks($('pace'), PACE, 'pace'); picks($('goal'), GOAL, 'goal'); if (week.length !== seats()) { week = plan() || []; keep(); } if (week.length === seats()) draw(); book();
 }
 $('lang').onclick = () => { en = en ? 0 : 1; store.set('en', !!en); speak(); };
 $('make').onclick = () => build(true);
