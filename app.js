@@ -7,7 +7,8 @@ const ICON = { swap: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h1
 const good = Object.fromEntries(goods.map(g => [g.id, g])), dish = Object.fromEntries(recipes.map(r => [r.id, r]));
 
 const SAY = {
-  skip: ['روح للخطة', 'Skip to the plan'], name: ['شو نطبخ؟', 'SmartMeal'], navRecipes: ['الوصفات', 'Recipes'], navApp: ['التطبيق', 'The app'],
+  skip: ['روح للخطة', 'Skip to the plan'], name: ['شو نطبخ؟', 'SmartMeal'], navHave: ['من اللي عندي', 'What I have'], navRecipes: ['الوصفات', 'Recipes'],
+  haveTitle: ['شو بطبخ من اللي عندي؟', 'What can I cook with what I have?'], haveText: ['علّم على الموجود بالثلاجة والخزانة، وبنقلك شو بيطلع منه وشو ناقصك. الملح والزيت والبهارات محسوبين موجودين.', 'Tick what is in the fridge and the cupboard. We show what it makes and what is missing. Salt, oil and spices are taken as there.'], navApp: ['التطبيق', 'The app'],
   slots: ['أي وجبات؟', 'Which meals?'], leave: ['حساسية أو شي ما بتاكلوه؟', 'Allergies, or things you never eat?'], leaveNote: ['منشيل الطبخات اللي فيها هالمكوّن. إذا الحساسية قوية، اقرا دايماً مكونات العبوة نفسها.', 'Dishes with this ingredient are left out. With a serious allergy, always read the label on the pack itself.'],
   pace: ['كم عندك وقت تطبخ؟', 'How long do you have to cook?'], goal: ['شو بدك بالأكل؟', 'What should the food be?'], make: ['رتّبلي الأكل', 'Plan my meals'],
   weekTitle: ['سفرة الأسبوع', 'This week\'s table'], bookTitle: ['كل الوصفات', 'Every recipe'], bookText: ['افتح أي طبخة وشوف خطواتها بتتحرك قدامك، مع المقادير على عدد الأشخاص.', 'Open a dish to watch each step move, with amounts for your number of people.'],
@@ -136,7 +137,7 @@ function many(box, list, key, least, done) {
     ask[key] = now; store.set('ask', ask); many(box, list, key, least, done); done(); } })));
 }
 /** Numbers changed: keep the dishes that still fit and only work the bill out again. */
-function changed() { if (week.length !== seats()) build(); else draw(); }
+function changed() { answer(); if (week.length !== seats()) build(); else draw(); }
 function build(scroll) {
   const old = week, made = plan(old); $('few').hidden = !!made; if (!made) return; week = made; ticked.clear(); keep(); draw(new Set(week.filter((id, i) => old[i] !== id)));
   if (scroll) $('week').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -192,6 +193,36 @@ function book() {
   $('dishes').replaceChildren(...shown.map(r => el('li', {}, el('button', { type: 'button', onclick: () => show(r.id) }, el('span', { className: 'pic' }, pic(r)), el('h3', { textContent: r.name[en] }), el('span', { className: 'meta', textContent: meta(r) })))));
   $('none').hidden = shown.length > 0;
 }
+
+/* ---- From what is at home: the same rules as the app ---- */
+const basic = g => g.aisle === 'SPICE' || ['salt', 'oil', 'oliveoil', 'water'].includes(g.id);
+const pantry = (() => { const use = {}; for (const r of recipes) for (const g in r.needs) use[g] = (use[g] || 0) + 1; return goods.filter(g => use[g.id] && !basic(g)).sort((a, b) => use[b.id] - use[a.id]); })();
+let home = new Set(store.get('home', []).filter(g => good[g])), wide = false, far = false;
+/** Dishes that use something from home, fewest missing first. More than four things missing is a shopping trip, not an answer. */
+const ready = have => recipes.map(r => { const all = Object.keys(r.needs).map(g => good[g]).filter(g => !basic(g)); return { r, uses: all.filter(g => have.has(g.id)), missing: all.filter(g => !have.has(g.id)) }; })
+  .filter(x => x.uses.length && x.missing.length <= 4).sort((a, b) => a.missing.length - b.missing.length || b.uses.length - a.uses.length || a.r.minutes - b.r.minutes);
+const gap = x => x.missing.reduce((s, g) => s + cover(g, Math.ceil(x.r.needs[g.id] * ask.people / 4)).reduce((c, n, i) => c + n * g.packs[i].price, 0), 0);
+function shelf() {
+  const first = pantry.slice(0, 20), list = wide ? pantry : first.concat(pantry.slice(20).filter(g => home.has(g.id)));
+  $('shelf').setAttribute('aria-label', t('haveTitle'));
+  $('shelf').replaceChildren(...list.map(g => el('button', { type: 'button', className: 'item', 'aria-pressed': String(home.has(g.id)), onclick: e => {
+    home.has(g.id) ? home.delete(g.id) : home.add(g.id); e.currentTarget.setAttribute('aria-pressed', String(home.has(g.id))); store.set('home', [...home]); far = false; answer(); } },
+    el('img', { src: `img/good_${g.id}.webp`, alt: '', width: 72, height: 72, loading: 'lazy' }), el('span', { textContent: g.name[en] }))));
+  $('wider').textContent = wide ? ['أقل', 'Show fewer'][en] : en ? `All ${pantry.length} ingredients` : `كل المكونات (${pantry.length})`;
+}
+function answer() {
+  const all = ready(home), whole = all.filter(x => !x.missing.length).length, shown = far ? all : all.slice(0, 6);
+  $('can').textContent = !home.size ? ['اختار مكوّنين أو ثلاثة وبتطلعلك الطبخات هون.', 'Pick two or three things and the dishes appear here.'][en] :
+    !all.length ? ['ولا طبخة قريبة لسا. زيد مكوّن، زي الأرز أو البصل أو اللبن.', 'Nothing close yet. Add another, such as rice, onions or yogurt.'][en] :
+    whole ? (en ? (whole === 1 ? 'One dish is ready to cook, nothing to buy' : `${whole} dishes are ready to cook, nothing to buy`) : whole === 1 ? 'في طبخة جاهزة بدون ما تشتري إشي' : whole === 2 ? 'في طبختين جاهزات بدون ما تشتري إشي' : `في ${count(whole, '', '', 'طبخات', 'طبخة')} جاهزة بدون ما تشتري إشي`) :
+    ['هاي أقرب الطبخات للي عندك', 'These are the closest to what you have'][en];
+  $('ready').replaceChildren(...shown.map(x => el('li', {}, el('button', { type: 'button', onclick: () => show(x.r.id) }, pic(x.r), el('span', {}, el('b', { textContent: x.r.name[en] }),
+    x.missing.length ? el('small', { textContent: (en ? 'Missing: ' : 'ناقصك: ') + x.missing.map(g => g.name[en]).join(en ? ', ' : '، ') }) : el('small', { className: 'yes', textContent: ['عندك كل شي', 'You have it all'][en] }),
+    el('small', { textContent: x.missing.length ? (en ? `About ${price(gap(x))} for ${ask.people}` : `حوالي ${price(gap(x))} لـ${ask.people}`) : meta(x.r) }))))));
+  $('further').hidden = all.length <= 6; $('further').textContent = far ? ['أقل', 'Show fewer'][en] : en ? `${all.length - 6} more` : `كمان ${all.length - 6}`;
+}
+$('wider').onclick = () => { wide = !wide; shelf(); }; $('further').onclick = () => { far = !far; answer(); };
+
 let people = 4;
 function show(id, step = 0) {
   const r = dish[id], box = $('dish'), rtl = !en; people = ask.people; let at = step, going = true;
@@ -233,7 +264,7 @@ function speak() {
   $('lang').textContent = en ? 'عربي' : 'English'; $('lang').lang = en ? 'ar' : 'en';
   $('find').placeholder = ['دوّر على طبخة أو مكوّن: عدس، دجاج...', 'Search a dish or ingredient: lentils, chicken...'][en]; $('find').setAttribute('aria-label', $('find').placeholder);
   sentence(); many($('slots'), Object.entries(SLOT).map(([k, w]) => [k, [w[0], w[1][0].toUpperCase() + w[1].slice(1)]]), 'slots', 1, () => { sentence(); build(); }); many($('leave'), without.map(w => [w.id, w.title]), 'leave', 0, () => { $('leaveNote').hidden = !ask.leave.length; build(); }); $('leaveNote').hidden = !ask.leave.length;
-  picks($('pace'), PACE, 'pace'); picks($('goal'), GOAL, 'goal'); if (week.length !== seats()) { week = plan() || []; keep(); } if (week.length === seats()) draw(); book();
+  picks($('pace'), PACE, 'pace'); picks($('goal'), GOAL, 'goal'); if (week.length !== seats()) { week = plan() || []; keep(); } if (week.length === seats()) draw(); shelf(); answer(); book();
 }
 $('lang').onclick = () => { en = en ? 0 : 1; store.set('en', !!en); speak(); };
 $('make').onclick = () => build(true);

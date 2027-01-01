@@ -78,6 +78,20 @@ legend{padding:0;margin-bottom:8px;font-weight:600;float:inline-start;width:100%
 .bill .acts a{background:var(--petrol);color:#fff}
 .bill .say{font-size:14px;color:var(--muted);margin-top:14px;text-align:center}
 
+/* The fridge door: everything on it is a switch. */
+.have{margin:clamp(70px,9vw,130px) var(--side) 0;scroll-margin-top:20px}
+.fridge{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.item{display:grid;justify-items:center;align-content:start;gap:4px;padding:12px 6px 10px;border-radius:20px;background:#fff;font-size:15px;line-height:1.35;position:relative;transition:transform .12s,background .12s}
+.item:active{transform:scale(.95)}.item img{width:72px;height:72px;object-fit:contain}
+.item[aria-pressed=true]{background:var(--petrol);color:#fff;font-weight:600}
+.item[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;inset-inline-end:8px;width:26px;height:26px;border-radius:9px;background:var(--saffron);color:var(--ink);display:grid;place-items:center;font:700 15px/1 Alexandria,sans-serif}
+#wider,#further{min-height:48px;padding:8px 20px;margin-top:14px;border-radius:14px;background:#DCEBEA;color:var(--petrol);font-weight:600}
+.answer{position:sticky;top:18px}#can{font:700 21px/1.5 Alexandria,Plex,sans-serif;margin-bottom:12px}
+#ready{display:grid;gap:10px}#ready button{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;width:100%;text-align:start;padding:8px;background:#fff;border-radius:20px}
+#ready img{width:104px;height:84px;object-fit:cover;border-radius:14px}#ready b{display:block;font:700 18px/1.4 Alexandria,Plex,sans-serif}
+#ready small{display:block;font-size:15px;line-height:1.5;color:var(--muted)}#ready .yes{color:var(--leaf);font-weight:600}
+
 .book{padding:clamp(70px,9vw,130px) var(--side) 0}
 .find{display:grid;gap:14px;margin-bottom:28px}
 #find{width:min(460px,100%);min-height:56px;border-radius:16px;border:1px solid var(--line);background:#fff;padding:10px 18px}
@@ -124,8 +138,8 @@ dialog::backdrop{background:#041f24c9}
 footer{background:var(--deep);color:#cfe1de;padding:34px var(--side);display:grid;gap:8px;font-size:15px}footer p{max-width:90ch}
 #toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:#fff;padding:13px 22px;border-radius:14px;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none;z-index:20}#toast.on{opacity:1;transform:none}
 
-@media(max-width:940px){.week{grid-template-columns:minmax(0,1fr)}.table{position:static}.get{grid-template-columns:minmax(0,1fr)}.get .words{padding-bottom:0}
+@media(max-width:940px){.fridge{grid-template-columns:minmax(0,1fr)}.answer{position:static}.week{grid-template-columns:minmax(0,1fr)}.table{position:static}.get{grid-template-columns:minmax(0,1fr)}.get .words{padding-bottom:0}
  .dish{grid-template-columns:minmax(0,1fr)}.film{position:static}.film video{aspect-ratio:1}dialog{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}}
-@media(max-width:560px){body{font-size:16px}.top{padding-block:12px}.top nav{gap:0}.top nav a{padding-inline:10px}.top nav a[href="#recipes"]{display:none}#days,#days.by3{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}#days.by3 .meal:nth-child(4n+2){grid-column:1/-1}#days.by3 .meal:nth-child(4n+2) .see{aspect-ratio:2/1}#dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.meal h3,.meal h4,#dishes h3{font-size:16px}.main{width:100%}}
+@media(max-width:560px){body{font-size:16px}#shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.item{padding:10px 3px 8px;font-size:13.5px;border-radius:16px}.item img{width:56px;height:56px}.top{padding-block:12px}.top nav{gap:0}.top nav a{padding-inline:10px}.top nav a:not([href="#app"]){display:none}#days,#days.by3{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}#days.by3 .meal:nth-child(4n+2){grid-column:1/-1}#days.by3 .meal:nth-child(4n+2) .see{aspect-ratio:2/1}#dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.meal h3,.meal h4,#dishes h3{font-size:16px}.main{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-@media print{.top,.ask,.table,.book,.get,footer,.acts,dialog{display:none!important}.week{display:block;margin:0;padding:0}.bill{max-height:none;-webkit-mask:none;mask:none;position:static}}
+@media print{.top,.ask,.table,.have,.book,.get,footer,.acts,dialog{display:none!important}.week{display:block;margin:0;padding:0}.bill{max-height:none;-webkit-mask:none;mask:none;position:static}}
