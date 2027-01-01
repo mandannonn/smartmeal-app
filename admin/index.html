@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' blob: data: https://raw.githubusercontent.com; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#0B4A52">
+<title>لوحة التحكم: شو نطبخ؟</title>
+<link rel="icon" href="../img/icon.svg">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="../"><img src="../img/icon.svg" alt="" width="34" height="34"><span>لوحة التحكم</span></a>
+  <nav id="places" aria-label="السوبرماركتات"></nav>
+</header>
+<main id="main" tabindex="-1"><p class="wait">عم نجيب آخر نسخة منشورة...</p></main>
+<footer id="bar" hidden>
+  <p id="state" role="status"></p>
+  <button id="undo" class="quiet" type="button">الغي التغييرات</button>
+  <button id="publish" class="go" type="button">انشر على التطبيق</button>
+</footer>
+<dialog id="box"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>اللوحة بدها JavaScript.</noscript>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
