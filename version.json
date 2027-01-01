@@ -1,9 +1,9 @@
 {
- "code": 390,
- "name": "3.9.0",
- "newsAr": "المتجر صار مرتّب: كل قسم مقسّم لمجموعات (شعر، أسنان، جلي، غسيل…)، وصور جديدة للأقسام ولحوالي 60 غرض.",
- "newsEn": "A tidier store: every aisle is divided into shelves (hair, teeth, dishes, laundry…), with new pictures for the aisles and about 60 products.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/dbb8c1e05c9928a8ec95b719e15087a00496adb2/SmartMeal.apk",
- "size": 13931032,
- "sha256": "5775b3ddad8d062f0652e29ed2072bf1929bc6eed393bdd1ce900b3a4ddce7ba"
+ "code": 391,
+ "name": "3.9.1",
+ "newsAr": "المقادير صارت واضحة بدون «إلا ربع»، وكل الخضرة بتتقشّر وبتنغسل قدّامك قبل التقطيع.",
+ "newsEn": "Clearer amounts with no awkward quarters, and every vegetable is peeled and washed on screen before it is cut.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/39fae815b602e1d43e74e437e2f973cadf5edc99/SmartMeal.apk",
+ "size": 13964029,
+ "sha256": "a16003f1edfe74449091c36e7ae6be76c6dd939795aef8d970b006ea131e253a"
 }
