@@ -1,9 +1,9 @@
 {
- "code": 360,
- "name": "3.6.0",
- "newsAr": "السعر عندك غير؟ اكبس على أي سعر بالسلة وعدّله، والخطط بتمشي عليه. ولما تخلص تسوّق، سجّل كم دفعت بالضبط.",
- "newsEn": "Different price at your shop? Tap any price in the basket and set it, and your plans will use it. After shopping, record exactly what you paid.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/4c8644ae75e7830312ee15b454440ab1dc1734cd/SmartMeal.apk",
- "size": 13475777,
- "sha256": "6a474e34cf768da9f1abd423bd00a9eb58ab81ac1131df35f95fde6bd5b05464"
+ "code": 370,
+ "name": "3.7.0",
+ "newsAr": "اطبخ من العروض: علّم على المخفّض وشوف شو بينطبخ منه، أو رتّب أسبوع كامل عليه. ومكان للإعلانات، وأسعار السوبرماركت اللي بتختاره.",
+ "newsEn": "Cook from the offers: tick what is discounted and see its dishes, or plan a whole week around it. Plus a space for adverts, and the prices of the supermarket you choose.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/51ee4af8904472f82900738572e9db9db2a3dd99/SmartMeal.apk",
+ "size": 13490969,
+ "sha256": "7398714d1e1b44c60e7f1ebc9ecde9cd0522cfa7bf0860fd8229b6a423ed0db6"
 }
