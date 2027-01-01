@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شو نطبخ؟ أكل الأسبوع على قد الميزانية</title>
+<meta name="description" content="اكتب كم معك وكم شخص، وخذ أكل الأسبوع ما بتكرر مع فاتورة مشتريات جاهزة ووصفات متحركة خطوة بخطوة.">
+<meta name="theme-color" content="#0B4A52">
+<meta property="og:title" content="شو نطبخ؟"><meta property="og:description" content="أكل الأسبوع على قد ميزانيتك، مع المشتريات والوصفات."><meta property="og:image" content="img/recipe_art_mansaf.webp">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#plan" data-t="skip"></a>
+<header class="top">
+  <a class="logo" href="#"><img src="img/icon.svg" alt="" width="34" height="34"><span data-t="name"></span></a>
+  <nav><a href="#recipes" data-t="navRecipes"></a><a href="#app" data-t="navApp"></a><button id="lang" type="button"></button></nav>
+</header>
+
+<main>
+<section class="ask" id="plan">
+  <h1 class="line" id="sentence"></h1>
+  <div class="wants">
+    <fieldset id="pace"><legend data-t="pace"></legend></fieldset>
+    <fieldset id="goal"><legend data-t="goal"></legend></fieldset>
+  </div>
+  <button class="main" id="make" type="button" data-t="make"></button>
+</section>
+
+<section class="week" id="week" aria-live="polite">
+  <div class="table">
+    <div class="head"><h2 data-t="weekTitle"></h2><p id="weekNote"></p></div>
+    <ol id="days"></ol>
+  </div>
+  <aside class="bill" id="bill"></aside>
+</section>
+
+<section class="book" id="recipes">
+  <div class="head"><h2 data-t="bookTitle"></h2><p data-t="bookText"></p></div>
+  <div class="find"><input id="find" type="search"><div class="chips" id="filters"></div></div>
+  <ul id="dishes"></ul>
+  <p id="none" hidden data-t="none"></p>
+</section>
+
+<section class="get" id="app">
+  <div class="words">
+    <h2 data-t="appTitle"></h2>
+    <p data-t="appText"></p>
+    <a class="main" id="apk" href="https://github.com/mandannonn/smartmeal-app/raw/main/SmartMeal.apk" data-t="apk"></a>
+    <p class="small" id="version"></p>
+    <ol class="how"><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ol>
+  </div>
+  <div class="phones" id="phones"></div>
+</section>
+</main>
+
+<footer><p data-t="foot1"></p><p data-t="foot2"></p></footer>
+
+<dialog id="dish" aria-labelledby="dishName"></dialog>
+<div id="toast" role="status"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
