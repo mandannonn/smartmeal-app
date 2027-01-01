@@ -1,9 +1,9 @@
 {
- "code": 350,
- "name": "3.5.0",
- "newsAr": "5 طبخات جديدة: بيتزا بدون خميرة، معكرونة بالبشاميل، فلافل، كوسا محشي، وكباب بالمقلاية. كل وحدة بخطواتها المتحركة.",
- "newsEn": "5 new dishes: no-yeast pizza, pasta with bechamel, falafel, stuffed zucchini and pan-grilled kebab, each with moving steps.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/43f0c54fcea2859baa6e0cfd62cbe812719e48d0/SmartMeal.apk",
- "size": 13458129,
- "sha256": "6e84e9e655f40c912170a24a4921d630a70271cad237d107dc3fe2eda32ae4af"
+ "code": 360,
+ "name": "3.6.0",
+ "newsAr": "السعر عندك غير؟ اكبس على أي سعر بالسلة وعدّله، والخطط بتمشي عليه. ولما تخلص تسوّق، سجّل كم دفعت بالضبط.",
+ "newsEn": "Different price at your shop? Tap any price in the basket and set it, and your plans will use it. After shopping, record exactly what you paid.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/4c8644ae75e7830312ee15b454440ab1dc1734cd/SmartMeal.apk",
+ "size": 13475777,
+ "sha256": "6a474e34cf768da9f1abd423bd00a9eb58ab81ac1131df35f95fde6bd5b05464"
 }
