@@ -1,5 +1,5 @@
 // Keeps the page working in the shop with a weak signal. Pages come from the network first; pictures and fonts from the phone first.
-const SHELL = 'page-099d1a1b8e', KEEP = 'pictures-2';
+const SHELL = 'page-099d1a1b8e', KEEP = 'pictures-3';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', 'style.css', 'app.js', 'data.js', 'img/icon.svg', 'fonts/alexandria.woff2', 'fonts/plex_regular.woff2', 'fonts/plex_semibold.woff2']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(all => Promise.all(all.filter(k => k !== SHELL && k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
