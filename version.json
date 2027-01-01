@@ -1,9 +1,9 @@
 {
- "code": 230,
- "name": "2.3.0",
- "newsAr": "السلة صارت أوضح: كم حبة أو علبة تشتري، وشو بضل عندك بعد الطبخ.",
- "newsEn": "A clearer basket: what to pick up, and what is left after cooking.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/f58065ebb6f46fd34907cc886d60d94b10e8754b/SmartMeal.apk",
- "size": 9343692,
- "sha256": "2cf7549b78694aba3fd71babae08940e894f14d18de968ffc82d6ab2d3d77092"
+ "code": 300,
+ "name": "3.0.0",
+ "newsAr": "متجر كبير فيه 213 صنف بأسعار تقريبية من محلات الأردن، خطة حسب وقتك (سريع أو على مهلك) وحسب هدفك (بروتين، كارب، دسم، خفيف)، سعرات وبروتين لكل طبخة، 11 طبخة سريعة جديدة، «شو بطبخ من اللي عندي؟»، تذكير كل ليلة، ومشاهد الطبخ صارت دايماً متحركة.",
+ "newsEn": "A store with 213 products at estimated Jordanian prices, plans by time and by goal (protein, carbs, rich, light), calories and protein for every dish, 11 new quick dishes, \"what can I cook with what I have?\", an evening reminder, and cooking scenes that always move.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/60e0c2f139ebdb4cd4ee9c5e8eefcf14e8061019/SmartMeal.apk",
+ "size": 12289537,
+ "sha256": "e2cced9218735fadba591eb9fbbbb7fe22f252b9d31bbcc69d09ad855826a72f"
 }
