@@ -1,9 +1,9 @@
 {
- "code": 310,
- "name": "3.1.0",
- "newsAr": "11 طبخة جديدة: شاورما، صيادية، فريكة، مسقعة، فتوش، قلاية بندورة، بان كيك وغيرها. اختيار للحساسية وشو ما بتاكلوه. البحث بيفهم «طماطم» و«بيبسي» و«كلينكس». صف «اشتريتهم قبل» بالمتجر، وزر تبعت فيه الوصفة لأي حد.",
- "newsEn": "11 new dishes: shawarma, sayadieh, freekeh, moussaka, fattoush, galaya, pancakes and more. Choose allergies and what you never eat. Search understands other names for the same thing. A Buy again row in the store, and a button to share any recipe.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/3c9aa2202a2a17e583794ffe54f38e882f8a3e0b/SmartMeal.apk",
- "size": 13114958,
- "sha256": "190a7c5a4a3cf78eb9c304d9c1bf5642c085127b66cfe22e5cb8e6f6afbbae09"
+ "code": 320,
+ "name": "3.2.0",
+ "newsAr": "طبخة اليوم على شاشة تلفونك: من الإعدادات اكبس «حط طبخة اليوم على الشاشة». واكبس مطوّل على أيقونة التطبيق لتفتح المشتريات أو المتجر بسرعة. ومعها 11 طبخة جديدة واختيار الحساسية من النسخة 3.1.",
+ "newsEn": "Today's dish on your home screen: add it from Settings. Press and hold the app's icon for quick ways to the shopping list and store. Also includes the 11 new dishes and allergy choices from 3.1.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/dd60685d90eda1e3711daf46627fd75e0426913f/SmartMeal.apk",
+ "size": 13120474,
+ "sha256": "b991387c564987a893d539a4823bdd2bc779fed4b4fb4c5a4d033e69259b70df"
 }
