@@ -1,9 +1,9 @@
 {
- "code": 391,
- "name": "3.9.1",
- "newsAr": "المقادير صارت واضحة بدون «إلا ربع»، وكل الخضرة بتتقشّر وبتنغسل قدّامك قبل التقطيع.",
- "newsEn": "Clearer amounts with no awkward quarters, and every vegetable is peeled and washed on screen before it is cut.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/39fae815b602e1d43e74e437e2f973cadf5edc99/SmartMeal.apk",
- "size": 13964029,
- "sha256": "a16003f1edfe74449091c36e7ae6be76c6dd939795aef8d970b006ea131e253a"
+ "code": 400,
+ "name": "3.10.0",
+ "newsAr": "اختار أيام الطبخ اللي بدك إياها، ودوّر بقائمة التبديل، واعرف كم بتكلّفك كل طبخة، وحدّد سعرات الوجبة. وخطوات الطبخ صارت مرتبة: أولاً، بعدها، هلأ.",
+ "newsEn": "Choose which days you cook, search when swapping a dish, see what each dish costs, set a calorie limit per meal, and follow cooking steps one action at a time.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/377511faa86dcda05070654cb728b21e1bb4e858/SmartMeal.apk",
+ "size": 13996793,
+ "sha256": "5ec95df322a8e7f6a5af291ae6f60c8b190e80095afebe334a468b24bb325e3e"
 }
