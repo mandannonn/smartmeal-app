@@ -1,9 +1,9 @@
 {
- "code": 401,
- "name": "3.11.0",
- "newsAr": "صفحة الوصفة صارت أرتب: الوقت والتكلفة والسعرات فوق، والمقادير والطريقة كل وحدة لحالها. وزر «بدي أطبخها» بيحسبلك الناقص بس.",
- "newsEn": "A tidier recipe page: time, cost and calories on top, ingredients and method each on their own. “I want to cook it” prices only what you are missing.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/2ac508899532601ba32d2ed276024d48d25a1e51/SmartMeal.apk",
- "size": 14029561,
- "sha256": "60bddca03ddfd0368e2a768a99c87a18fb58670fe13f4291e07ccb8d8de8cdee"
+ "code": 402,
+ "name": "3.12.0",
+ "newsAr": "اختار حجم كل وجبة: فطور دسم، غداء خفيف، مثل ما بدك. والسعر صار يطلع بعد ما تحدّد كم شخص، والرئيسية بتبدأ بالخطوة الجاية.",
+ "newsEn": "Choose how big each meal is: a rich breakfast, a light lunch. Prices now come after you say for how many, and Home starts with your next step.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/8c77b437f38795bcfa72ad5e3181c38cc4b28086/SmartMeal.apk",
+ "size": 14046553,
+ "sha256": "c63963703a7fa38a93cf53356054290d9b69d0a3806e5ef7cce37ad8e259521f"
 }
