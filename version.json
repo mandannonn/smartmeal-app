@@ -1,9 +1,9 @@
 {
- "code": 400,
- "name": "3.10.0",
- "newsAr": "اختار أيام الطبخ اللي بدك إياها، ودوّر بقائمة التبديل، واعرف كم بتكلّفك كل طبخة، وحدّد سعرات الوجبة. وخطوات الطبخ صارت مرتبة: أولاً، بعدها، هلأ.",
- "newsEn": "Choose which days you cook, search when swapping a dish, see what each dish costs, set a calorie limit per meal, and follow cooking steps one action at a time.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/377511faa86dcda05070654cb728b21e1bb4e858/SmartMeal.apk",
- "size": 13996793,
- "sha256": "5ec95df322a8e7f6a5af291ae6f60c8b190e80095afebe334a468b24bb325e3e"
+ "code": 401,
+ "name": "3.11.0",
+ "newsAr": "صفحة الوصفة صارت أرتب: الوقت والتكلفة والسعرات فوق، والمقادير والطريقة كل وحدة لحالها. وزر «بدي أطبخها» بيحسبلك الناقص بس.",
+ "newsEn": "A tidier recipe page: time, cost and calories on top, ingredients and method each on their own. “I want to cook it” prices only what you are missing.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/2ac508899532601ba32d2ed276024d48d25a1e51/SmartMeal.apk",
+ "size": 14029561,
+ "sha256": "60bddca03ddfd0368e2a768a99c87a18fb58670fe13f4291e07ccb8d8de8cdee"
 }
