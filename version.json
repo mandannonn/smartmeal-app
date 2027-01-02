@@ -1,9 +1,9 @@
 {
- "code": 402,
- "name": "3.12.0",
- "newsAr": "اختار حجم كل وجبة: فطور دسم، غداء خفيف، مثل ما بدك. والسعر صار يطلع بعد ما تحدّد كم شخص، والرئيسية بتبدأ بالخطوة الجاية.",
- "newsEn": "Choose how big each meal is: a rich breakfast, a light lunch. Prices now come after you say for how many, and Home starts with your next step.",
- "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/8c77b437f38795bcfa72ad5e3181c38cc4b28086/SmartMeal.apk",
- "size": 14046553,
- "sha256": "c63963703a7fa38a93cf53356054290d9b69d0a3806e5ef7cce37ad8e259521f"
+ "code": 403,
+ "name": "3.13.0",
+ "newsAr": "خطة أسبوع بكبسة من الرئيسية. والسلة صارت أسهل بالمتجر: اكبس على الغرض وبينزل بالعرباية، واللي ما اشتريته بضل بالقائمة. وصار فيك تنقل الطبخة ليوم ثاني.",
+ "newsEn": "A week's plan in one tap from Home. In the shop, tap an item and it goes in the cart; what you did not buy stays on the list. Dishes can move to another day.",
+ "url": "https://raw.githubusercontent.com/mandannonn/smartmeal-app/dc1630d58ef53efd6090c3532747fa2e14738561/SmartMeal.apk",
+ "size": 14047217,
+ "sha256": "6bffd60780c77cfddc7f9f343210e2acc832e96d68688bd26709386f1e68e367"
 }
