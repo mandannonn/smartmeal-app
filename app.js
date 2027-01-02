@@ -224,21 +224,27 @@ function answer() {
 $('wider').onclick = () => { wide = !wide; shelf(); }; $('further').onclick = () => { far = !far; answer(); };
 
 let people = 4;
+// A step with several actions shows them one under the other: first, then, now, finally.
+function order(s) {
+  const all = s.lines && s.lines[en]; if (!all || all.length < 2) return el('p', { textContent: s.text[en] });
+  const word = i => i === 0 ? ['أولاً', 'First'][en] : all.length > 2 && i === all.length - 1 ? ['وبالآخر', 'Finally'][en] : i % 2 ? ['بعدها', 'Then'][en] : ['هلأ', 'Now'][en];
+  return el('ol', { className: 'order' }, ...all.map((t, i) => el('li', {}, el('b', { textContent: word(i) }), el('span', { textContent: t }))));
+}
 function show(id, step = 0) {
-  const r = dish[id], box = $('dish'), rtl = !en; people = ask.people; let at = step, going = true;
+  const r = dish[id], box = $('dish'), rtl = !en; people = ask.people; let at = step, going = true, round = 0;
   const film = el('video', { muted: true, playsInline: true, loop: false, preload: 'auto' }); film.muted = true;
   const bars = el('div', { className: 'bars' }), said = el('div', { className: 'step' }), toggle = el('button', { type: 'button' }), needs = el('ul', { className: 'needs' }), who = el('b');
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches; if (still) going = false;
   const key = () => { toggle.replaceChildren(svg(going ? ICON.pause : ICON.play)); toggle.setAttribute('aria-label', going ? ['وقّف', 'Pause'][en] : ['شغّل', 'Play'][en]); };
   const go = n => {
-    at = (n + r.steps.length) % r.steps.length; const s = r.steps[at];
+    at = (n + r.steps.length) % r.steps.length; round = 0; const s = r.steps[at];
     film.src = films + `${r.id}_${at}.mp4`; film.poster = `img/${r.pic}.webp`; if (going) film.play().catch(() => { going = false; key(); });
-    said.replaceChildren(el('b', { textContent: (en ? `Step ${at + 1} of ${r.steps.length}` : `خطوة ${at + 1} من ${r.steps.length}`) + (s.minutes ? (en ? `, ${s.minutes} min` : `، ${s.time}`) : '') }), el('p', { textContent: s.text[en] }));
+    said.replaceChildren(el('b', { textContent: (en ? `Step ${at + 1} of ${r.steps.length}` : `خطوة ${at + 1} من ${r.steps.length}`) + (s.minutes ? (en ? `, ${s.minutes} min` : `، ${s.time}`) : '') }), order(s));
     [...bars.children].forEach((b, i) => { b.className = i <= at ? 'on' : ''; b.setAttribute('aria-current', i === at); });
   };
   bars.append(...r.steps.map((s, i) => el('button', { type: 'button', 'aria-label': (en ? 'Step ' : 'خطوة ') + (i + 1), onclick: () => go(i) }, el('i'))));
-  // Each step plays twice: once to see it, once to take it in.
-  let round = 0; film.onended = () => { if (!going) return; if (++round % 2) { film.currentTime = 0; film.play(); } else go(at + 1); };
+  // Each step plays at least twice, and once more for each extra action, so there is time to read.
+  film.onended = () => { if (!going) return; const s = r.steps[at]; if (++round < Math.max(2, s.lines ? s.lines[en].length : 0)) { film.currentTime = 0; film.play(); } else go(at + 1); };
   film.onerror = () => { film.removeAttribute('src'); };
   toggle.onclick = () => { going = !going; going ? film.play().catch(() => {}) : film.pause(); key(); };
   const list = () => { who.textContent = people; needs.replaceChildren(...Object.keys(r.needs).map(g => el('li', {}, el('img', { src: `img/good_${g}.webp`, alt: '', width: 52, height: 52, loading: 'lazy' }), el('span', { textContent: good[g].name[en] }), el('b', { textContent: r.amounts[g][people - 1][en] })))); };
@@ -251,7 +257,7 @@ function show(id, step = 0) {
         el('a', { className: 'send', target: '_blank', rel: 'noopener', textContent: ['ابعت الوصفة واتساب', 'Send this recipe on WhatsApp'][en], href: 'https://wa.me/?text=' + encodeURIComponent(r.name[en] + '\n' + location.origin + location.pathname + '#dish-' + id) }),
         el('div', { className: 'values' }, ...[['سعرة', 'kcal'], ['بروتين', 'protein'], ['كارب', 'carbs'], ['دهون', 'fat']].map((w, i) => el('div', {}, el('b', { textContent: r.food[i] + (i ? [' غ', ' g'][en] : '') }), el('span', { textContent: w[en] })))),
         el('div', {}, el('div', { className: 'for' }, el('h3', { textContent: ['المقادير لـ', 'Ingredients for'][en] }), el('div', { className: 'count' }, step1('−', -1, ['أقل', 'Fewer'][en]), who, step1('+', 1, ['أكثر', 'More'][en]))), needs),
-        el('div', {}, el('h3', { textContent: ['الطريقة', 'Method'][en] }), el('ol', { className: 'how' }, ...r.steps.map(s => el('li', {}, el('span', { textContent: s.text[en] }))))))));
+        el('div', {}, el('h3', { textContent: ['الطريقة', 'Method'][en] }), el('ol', { className: 'how' }, ...r.steps.map(s => el('li', {}, order(s))))))));
   key(); list(); go(at); box.showModal(); $('dishName').focus({ preventScroll: true }); box.scrollTop = 0;
   box.onclose = () => { film.pause(); film.removeAttribute('src'); if (location.hash.startsWith('#dish-')) history.replaceState(null, '', location.pathname + location.search); };
   box.onclick = e => { if (e.target === box) box.close(); };

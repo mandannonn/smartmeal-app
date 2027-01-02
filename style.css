@@ -113,6 +113,7 @@ dialog::backdrop{background:#041f24c9}
 .film .bars{display:flex;gap:5px;padding:14px 18px 0}
 .film .bars button{flex:1;height:28px;padding:11px 0}.film .bars i{display:block;height:6px;border-radius:9px;background:#ffffff38;overflow:hidden}
 .film .bars .on i{background:var(--saffron)}
+.order{list-style:none;margin:0;padding:0;display:grid;gap:8px}.order li,.how .order li{display:grid;grid-template-columns:4.2em 1fr;gap:10px;align-items:baseline;counter-increment:none}.order li::before,.how .order li::before{content:none}.order b{color:#0B4A52;font-size:15px;font-weight:600}.film .step .order b{color:var(--saffron)}.film .order{margin-top:6px;font-size:18px}
 .film .step{padding:8px 20px 6px;min-height:7.6em}.film .step b{color:var(--saffron);font-size:15px}.film .step p{font-size:18px}
 .film .keys{display:flex;gap:8px;padding:0 18px 20px;justify-content:center}
 .film .keys button{width:54px;height:54px;border-radius:16px;background:#ffffff1f;color:#fff;display:grid;place-items:center}.film .keys svg{width:24px}
